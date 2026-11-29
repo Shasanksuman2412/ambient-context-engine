@@ -39,8 +39,10 @@ WHISPER_MODEL = "base"             # tiny | base | small | medium
 WHISPER_LANGUAGE = "en"           # language code (openai-whisper)
 
 # ─── Embedding Settings ─────────────────────────────────────────────
+EMBEDDING_BACKEND = os.environ.get("EMBEDDING_BACKEND", "auto")  # auto | sentence_transformers | ollama
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
-EMBEDDING_DIM = 384                # Output dimension of all-MiniLM-L6-v2
+OLLAMA_EMBED_MODEL = os.environ.get("OLLAMA_EMBED_MODEL", "all-minilm:latest")
+EMBEDDING_DIM = 384                # Output dimension of all-MiniLM-L6-v2 / all-minilm
 
 # ─── Ollama / LLM Settings ──────────────────────────────────────────
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
